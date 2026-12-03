@@ -5,15 +5,19 @@ export const UI_CHART_TYPES = [
   { type: 'bar', strokeWidth: 0 },
 ] as const;
 
+const fade = { type: 'gradient', opacityFrom: 0.5, opacityTo: 0.05 } as const;
+
+// Apex applies the fill to a line's stroke too, so lines need a solid fill.
+// A thin edge keeps the area readable on the dark background.
 export const UI_CHART_PROPS = {
-  line: { strokeWidth: 3 },
-  area: { strokeWidth: 0 },
-  bar: { strokeWidth: 0 },
+  line: { strokeWidth: 2, fill: { type: 'solid', opacity: 1 } },
+  area: { strokeWidth: 1.5, fill: fade },
+  bar: { strokeWidth: 0, fill: { type: 'solid', opacity: 0.55 } },
 } as const;
 
-// Theme accents: cyan for download (rx), violet for upload (tx)
+// Theme accents: cyan for download (rx), violet for upload (tx).
+// Solid colors; the fill gradient fades them out towards the card.
 export const CHART_COLORS = {
-  rx: 'rgba(41,243,209,0.35)',
-  tx: 'rgba(157,123,255,0.35)',
-  gradient: ['rgba(5,8,10,0)', 'rgba(5,8,10,0)'],
+  rx: '#29f3d1',
+  tx: '#9d7bff',
 };

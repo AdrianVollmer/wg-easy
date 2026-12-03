@@ -1,11 +1,11 @@
 <template>
   <div
-    :class="`absolute bottom-0 left-0 right-0 z-0 h-6 ${globalStore.uiChartType === 'line' && 'line-chart'}`"
+    :class="`absolute bottom-0 left-0 right-0 z-0 h-8 ${globalStore.uiChartType === 'line' && 'line-chart'}`"
   >
     <BaseChart :options="chartOptionsTX" :series="client.transferTxSeries" />
   </div>
   <div
-    :class="`absolute left-0 right-0 top-0 z-0 h-6 ${globalStore.uiChartType === 'line' && 'line-chart'}`"
+    :class="`absolute left-0 right-0 top-0 z-0 h-8 ${globalStore.uiChartType === 'line' && 'line-chart'}`"
   >
     <BaseChart
       :options="chartOptionsRX"
@@ -24,25 +24,24 @@ defineProps<{
 
 const globalStore = useGlobalStore();
 
-const chartOptionsTX = computed(() => {
-  const opts = {
-    ...chartOptions,
-    colors: [CHART_COLORS.tx],
-  };
-  opts.chart.type = globalStore.uiChartType;
-  opts.stroke.width = UI_CHART_PROPS[globalStore.uiChartType].strokeWidth;
-  return opts;
-});
+const chartOptionsTX = computed(() => optionsFor(CHART_COLORS.tx));
+const chartOptionsRX = computed(() => optionsFor(CHART_COLORS.rx));
 
-const chartOptionsRX = computed(() => {
-  const opts = {
+function optionsFor(color: string) {
+  const props = UI_CHART_PROPS[globalStore.uiChartType];
+  const { type, opacity, ...gradient } = { opacity: undefined, ...props.fill };
+  return {
     ...chartOptions,
-    colors: [CHART_COLORS.rx],
+    colors: [color],
+    chart: { ...chartOptions.chart, type: globalStore.uiChartType },
+    stroke: { ...chartOptions.stroke, width: props.strokeWidth },
+    fill: {
+      type,
+      opacity,
+      gradient: { ...chartOptions.fill.gradient, ...gradient },
+    },
   };
-  opts.chart.type = globalStore.uiChartType;
-  opts.stroke.width = UI_CHART_PROPS[globalStore.uiChartType].strokeWidth;
-  return opts;
-});
+}
 
 const chartOptions = {
   chart: {
@@ -71,9 +70,7 @@ const chartOptions = {
       shade: 'dark',
       type: 'vertical',
       shadeIntensity: 0,
-      gradientToColors: CHART_COLORS.gradient,
       inverseColors: false,
-      opacityTo: 0,
       stops: [0, 100],
     },
   },
