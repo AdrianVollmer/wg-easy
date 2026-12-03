@@ -23,12 +23,11 @@ defineProps<{
 }>();
 
 const globalStore = useGlobalStore();
-const theme = useTheme();
 
 const chartOptionsTX = computed(() => {
   const opts = {
     ...chartOptions,
-    colors: [CHART_COLORS.tx[theme.value]],
+    colors: [CHART_COLORS.tx],
   };
   opts.chart.type = globalStore.uiChartType;
   opts.stroke.width = UI_CHART_PROPS[globalStore.uiChartType].strokeWidth;
@@ -38,7 +37,7 @@ const chartOptionsTX = computed(() => {
 const chartOptionsRX = computed(() => {
   const opts = {
     ...chartOptions,
-    colors: [CHART_COLORS.rx[theme.value]],
+    colors: [CHART_COLORS.rx],
   };
   opts.chart.type = globalStore.uiChartType;
   opts.stroke.width = UI_CHART_PROPS[globalStore.uiChartType].strokeWidth;
@@ -72,7 +71,7 @@ const chartOptions = {
       shade: 'dark',
       type: 'vertical',
       shadeIntensity: 0,
-      gradientToColors: CHART_COLORS.gradient[theme.value],
+      gradientToColors: CHART_COLORS.gradient,
       inverseColors: false,
       opacityTo: 0,
       stops: [0, 100],

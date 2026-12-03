@@ -25,7 +25,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   }
 
   // Check for admin access
-  if (to.path.startsWith('/admin')) {
+  if (to.path.startsWith('/admin') || to.path.startsWith('/firewall')) {
     if (!hasPermissions(authStore.userData, 'admin', 'any')) {
       return abortNavigation('Not allowed to access Admin Panel');
     }

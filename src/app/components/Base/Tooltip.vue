@@ -2,7 +2,7 @@
   <TooltipProvider>
     <TooltipRoot :open="open" @update:open="open = $event">
       <TooltipTrigger
-        class="mx-2 inline-flex h-4 w-4 items-center justify-center rounded-full text-gray-400 outline-none focus:shadow-sm focus:shadow-black"
+        class="mx-2 inline-flex h-4 w-4 items-center justify-center text-muted outline-none hover:text-accent"
         as-child
       >
         <button type="button" @click="open = !open">
@@ -11,11 +11,11 @@
       </TooltipTrigger>
       <TooltipPortal>
         <TooltipContent
-          class="select-none whitespace-pre-line rounded bg-gray-600 px-3 py-2 text-sm leading-none text-white shadow-lg will-change-[transform,opacity]"
+          class="z-[110] max-w-xs select-none whitespace-pre-line border border-accent/60 bg-bg px-3 py-2 text-xs leading-snug text-fg shadow-[0_0_20px_rgb(var(--c-accent)/0.15)] will-change-[transform,opacity]"
           :side-offset="5"
         >
           {{ text }}
-          <TooltipArrow class="fill-gray-600" :width="8" />
+          <TooltipArrow class="fill-accent/60" :width="8" />
         </TooltipContent>
       </TooltipPortal>
     </TooltipRoot>

@@ -1,25 +1,18 @@
 <template>
-  <div>
-    <header
-      class="mx-auto my-4 flex max-w-3xl flex-col justify-center max-md:px-3"
-    >
-      <div
-        class="mb-5 w-full"
-        :class="
-          loggedIn
-            ? 'flex flex-col items-center justify-between sm:flex-row'
-            : 'flex justify-end'
-        "
-      >
-        <HeaderLogo v-if="loggedIn" />
-        <div class="flex flex-row gap-3">
-          <HeaderLangSelector />
-          <HeaderThemeSwitch />
-          <HeaderChartToggle v-if="loggedIn" />
-          <UiUserMenu v-if="loggedIn" />
-        </div>
-      </div>
-      <HeaderUpdate class="my-4" />
+  <div
+    v-if="loggedIn"
+    class="lg:grid lg:min-h-screen lg:grid-cols-[216px_minmax(0,1fr)]"
+  >
+    <UiSidebar />
+    <div class="flex min-w-0 flex-col px-4 py-5 lg:px-7">
+      <HeaderUpdate class="mb-4" />
+      <slot />
+      <UiFooter />
+    </div>
+  </div>
+  <div v-else class="flex min-h-screen flex-col">
+    <header class="flex justify-end p-4">
+      <HeaderLangSelector />
     </header>
     <slot />
     <UiFooter />

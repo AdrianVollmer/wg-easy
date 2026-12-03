@@ -20,9 +20,6 @@ toast.setToast(toastRef);
 useGlobalStore();
 
 useHead({
-  bodyAttrs: {
-    class: 'bg-gray-50 dark:bg-neutral-800',
-  },
   link: [
     {
       rel: 'manifest',

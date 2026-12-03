@@ -1,7 +1,170 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/chakra-petch/500.css';
+@import '@fontsource/chakra-petch/600.css';
+@import '@fontsource/chakra-petch/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The UI ships a single dark theme. Colors are RGB channels for Tailwind. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+  --c-bg: 5 8 10;
+  --c-surface: 11 19 23;
+  --c-raised: 16 27 32;
+  --c-line: 22 37 43;
+  --c-line-hi: 35 65 74;
+  --c-fg: 213 228 230;
+  --c-muted: 110 138 145;
+  --c-dim: 52 72 78;
+  --c-accent: 41 243 209;
+  --c-on-accent: 5 8 10;
+  --c-warn: 255 181 71;
+  --c-violet: 157 123 255;
+  --c-danger: 255 77 106;
 }
 
-.dark {
-  color-scheme: dark;
+@layer base {
+  html {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(
+        1200px 600px at 70% -10%,
+        rgb(var(--c-accent) / 0.07),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 500px at -10% 110%,
+        rgb(var(--c-violet) / 0.06),
+        transparent 60%
+      ),
+      rgb(var(--c-bg));
+    background-attachment: fixed;
+  }
+
+  /* faint CRT scanlines */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.018) 0 1px,
+      transparent 1px 3px
+    );
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-fg;
+  }
+
+  :focus-visible {
+    @apply outline outline-1 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  /* Panel with corner brackets */
+  .hud-panel {
+    @apply relative border border-line bg-surface/80 backdrop-blur-sm;
+  }
+
+  .hud-panel::before,
+  .hud-panel::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    border: 1px solid rgb(var(--c-accent) / 0.7);
+  }
+
+  .hud-panel::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .hud-panel::after {
+    right: -1px;
+    bottom: -1px;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  /* Uppercase technical label */
+  .hud-label {
+    @apply font-display text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
+  }
+
+  .hud-title {
+    @apply font-display font-semibold uppercase tracking-[0.1em];
+  }
+
+  .hud-grid {
+    background-image:
+      linear-gradient(rgb(var(--c-line)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--c-line)) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hud-tag {
+    @apply border px-1.5 py-px font-mono text-[10.5px] leading-4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .hud-input {
+    @apply rounded-none border border-line bg-bg/60 text-sm text-fg placeholder:text-dim focus:border-accent focus:outline-0 focus:ring-0;
+  }
+
+  .hud-btn {
+    @apply inline-flex items-center justify-center gap-2 border px-4 py-2 font-display text-xs font-medium uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .hud-btn-primary {
+    @apply hud-btn border-accent bg-accent text-on-accent hover:shadow-glow;
+  }
+
+  .hud-btn-secondary {
+    @apply hud-btn border-line-hi text-muted hover:border-accent hover:text-accent;
+  }
+
+  .hud-icon-btn {
+    @apply inline-block border border-line bg-raised/60 p-2 align-middle text-muted transition hover:border-accent hover:text-accent;
+  }
+
+  .hud-control {
+    @apply inline-flex h-8 items-center gap-2 border border-line bg-raised/60 px-2.5 text-xs text-muted transition hover:border-accent hover:text-accent;
+  }
+
+  .hud-menu {
+    @apply z-[100] min-w-28 border border-line bg-raised shadow-xl;
+  }
+
+  .hud-menu-item {
+    @apply relative flex h-7 cursor-pointer items-center px-3 text-sm leading-none text-fg outline-none data-[highlighted]:bg-accent/10 data-[highlighted]:text-accent data-[state=checked]:text-accent;
+  }
 }

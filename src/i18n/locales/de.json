@@ -8,7 +8,8 @@
       "config": "Konfiguration",
       "interface": "Interface",
       "hooks": "Hooks"
-    }
+    },
+    "firewall": "Firewall"
   },
   "user": {
     "email": "E-Mail"
@@ -74,7 +75,8 @@
   },
   "layout": {
     "toggleCharts": "Diagramme ein-/ausblenden",
-    "donate": "Spenden"
+    "donate": "Spenden",
+    "menu": "Menü"
   },
   "login": {
     "signIn": "Anmelden",
@@ -306,5 +308,64 @@
     "i5Description": "Protokoll-Nachahmungspaket im Hex-Format: <b 0x...>",
     "mtuNote": "Werte hängen von der MTU ab",
     "obfuscationParameters": "AmneziaWG-Verschleierungsparameter"
+  },
+  "firewall": {
+    "title": "Firewall",
+    "chain": "Chain {chain} · Standard DROP",
+    "filterOn": "Filter an",
+    "filterOff": "Filter aus",
+    "disabled": "Die Filterung ist aus. Die Regeln unten sind konfiguriert, werden aber nicht durchgesetzt; jeder Client erreicht alles. Einschalten unter Admin → Interface.",
+    "loading": "Lade Firewall-Übersicht",
+    "views": {
+      "topology": "Topologie",
+      "matrix": "Matrix",
+      "focus": "Fokus"
+    },
+    "stats": {
+      "peers": "Peers",
+      "online": "online",
+      "paths": "Erlaubte Pfade",
+      "of": "von {total}",
+      "portScoped": "Port-beschränkt",
+      "oneWay": "Ohne Antwort",
+      "networks": "Netz-Zugriff"
+    },
+    "legend": {
+      "all": "alle Ports",
+      "ports": "bestimmte Ports",
+      "network": "Netz / Internet",
+      "noReplies": "Antworten verworfen",
+      "arrow": "Pfeil = wer die Verbindung öffnen darf"
+    },
+    "hint": {
+      "topology": "Knoten anklicken · Esc hebt auf",
+      "matrix": "Zeile → Spalte",
+      "focus": "eingehend ← Peer → ausgehend"
+    },
+    "inspector": {
+      "title": "Inspektor",
+      "empty": "Peer auswählen, um die Regeln zu sehen.",
+      "egress": "Ausgehend",
+      "ingress": "Eingehend",
+      "rules": "Regeln",
+      "noEgress": "// kein ausgehender Zugriff",
+      "noIngress": "// kein Peer darf verbinden",
+      "edit": "Regeln bearbeiten",
+      "disabledPeer": "Client ist deaktiviert, es gelten keine Regeln.",
+      "invalid": "Ignoriert, nicht lesbar: {entries}",
+      "source": {
+        "firewallIps": "aus Firewall-IPs",
+        "allowedIps": "geerbt von den Allowed IPs des Clients",
+        "default": "geerbt von den Standard-Allowed-IPs"
+      }
+    },
+    "any": "ALLE",
+    "internet": "Internet",
+    "allow": "ERLAUBT",
+    "drop": "DROP",
+    "via": "über {entries}",
+    "repliesDropped": "{target} hat keine Regel zurück zu {source}, daher werden Antworten verworfen. Verbindungen von {source} kommen nicht zustande.",
+    "repliesDroppedShort": "Antworten verworfen",
+    "isolated": "In keiner Richtung verbunden"
   }
 }

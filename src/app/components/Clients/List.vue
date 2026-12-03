@@ -2,7 +2,7 @@
   <div
     v-for="client in clientsStore.clients"
     :key="client.id"
-    class="relative overflow-hidden border-b border-solid border-gray-100 last:border-b-0 dark:border-neutral-600"
+    class="relative overflow-hidden border-b border-line transition-colors last:border-b-0 hover:bg-raised/40"
   >
     <ClientCard :client="client" />
   </div>

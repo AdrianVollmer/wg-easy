@@ -8,7 +8,8 @@
       "config": "Config",
       "interface": "Interface",
       "hooks": "Hooks"
-    }
+    },
+    "firewall": "Firewall"
   },
   "user": {
     "email": "E-Mail"
@@ -74,7 +75,8 @@
   },
   "layout": {
     "toggleCharts": "Show/hide Charts",
-    "donate": "Donate"
+    "donate": "Donate",
+    "menu": "Menu"
   },
   "login": {
     "signIn": "Sign In",
@@ -330,5 +332,64 @@
     "disableCookiesDescription": "Do not answer handshakes with cookie messages when under load. Only affects this side of the tunnel",
     "mtuNote": "Values depend on the MTU",
     "obfuscationParameters": "AmneziaWG Obfuscation Parameters"
+  },
+  "firewall": {
+    "title": "Firewall",
+    "chain": "chain {chain} · default DROP",
+    "filterOn": "Filter on",
+    "filterOff": "Filter off",
+    "disabled": "Filtering is off. The rules below are configured but not enforced, so every client can reach everything. Turn it on under Admin → Interface.",
+    "loading": "Loading firewall map",
+    "views": {
+      "topology": "Topology",
+      "matrix": "Matrix",
+      "focus": "Focus"
+    },
+    "stats": {
+      "peers": "Peers",
+      "online": "online",
+      "paths": "Allowed paths",
+      "of": "of {total}",
+      "portScoped": "Port-scoped",
+      "oneWay": "No replies",
+      "networks": "Network egress"
+    },
+    "legend": {
+      "all": "all ports",
+      "ports": "specific ports",
+      "network": "network / internet",
+      "noReplies": "replies dropped",
+      "arrow": "arrow = who may open the connection"
+    },
+    "hint": {
+      "topology": "click a node · esc clears",
+      "matrix": "row → column",
+      "focus": "ingress ← peer → egress"
+    },
+    "inspector": {
+      "title": "Inspector",
+      "empty": "Select a peer to see its rules.",
+      "egress": "Egress",
+      "ingress": "Ingress",
+      "rules": "Rules",
+      "noEgress": "// no outbound access",
+      "noIngress": "// no peer may connect",
+      "edit": "Edit rules",
+      "disabledPeer": "Client is disabled, no rules apply.",
+      "invalid": "Ignored, cannot be parsed: {entries}",
+      "source": {
+        "firewallIps": "from Firewall IPs",
+        "allowedIps": "inherited from client Allowed IPs",
+        "default": "inherited from default Allowed IPs"
+      }
+    },
+    "any": "ANY",
+    "internet": "Internet",
+    "allow": "ALLOW",
+    "drop": "DROP",
+    "via": "via {entries}",
+    "repliesDropped": "{target} has no rule back to {source}, so its replies are dropped. Connections from {source} will not complete.",
+    "repliesDroppedShort": "replies dropped",
+    "isolated": "No connection either way"
   }
 }

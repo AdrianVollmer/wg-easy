@@ -1,5 +1,5 @@
 <template>
-  <div class="block text-xs text-gray-500 dark:text-neutral-400">
+  <div class="block font-mono text-xs text-muted">
     <span class="inline-block">{{ expiredDateFormat(client.expiresAt) }}</span>
   </div>
 </template>

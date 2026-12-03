@@ -1,52 +1,12 @@
 <template>
-  <div>
-    <div class="container mx-auto p-4">
-      <div class="flex flex-col gap-4 lg:flex-row">
-        <div
-          class="overflow-hidden rounded-lg bg-white text-gray-700 shadow-md lg:w-64 dark:bg-neutral-700 dark:text-neutral-200"
-        >
-          <PanelHead>
-            <PanelHeadTitle>
-              <NuxtLink to="/admin">
-                {{ t('pages.admin.panel') }}
-              </NuxtLink>
-            </PanelHeadTitle>
-          </PanelHead>
-          <PanelBody>
-            <nav class="flex flex-col gap-2">
-              <NuxtLink
-                v-for="(item, index) in menuItems"
-                :key="index"
-                :to="`/admin/${item.id}`"
-                class="group rounded"
-                active-class="bg-red-800 active"
-              >
-                <BaseSecondaryButton
-                  as="span"
-                  class="w-full font-medium group-[.active]:text-white"
-                >
-                  {{ item.name }}
-                </BaseSecondaryButton>
-              </NuxtLink>
-            </nav>
-          </PanelBody>
-        </div>
-
-        <div
-          class="flex-1 overflow-hidden rounded-lg bg-white text-gray-700 shadow-md dark:bg-neutral-700 dark:text-neutral-200"
-        >
-          <PanelHead>
-            <PanelHeadTitle>
-              {{ activeMenuItem.name }}
-            </PanelHeadTitle>
-          </PanelHead>
-          <PanelBody>
-            <NuxtPage />
-          </PanelBody>
-        </div>
-      </div>
+  <main class="flex w-full max-w-5xl flex-col gap-4">
+    <h1 class="hud-title text-xl">
+      {{ activeMenuItem.name }}<span class="text-accent">_</span>
+    </h1>
+    <div class="hud-panel p-5">
+      <NuxtPage />
     </div>
-  </div>
+  </main>
 </template>
 
 <script setup lang="ts">
@@ -61,12 +21,12 @@ const menuItems = computed(() => [
   { id: 'hooks', name: t('pages.admin.hooks') },
 ]);
 
-const defaultItem = { id: '', name: t('pages.admin.panel') };
+const defaultItem = computed(() => ({ id: '', name: t('pages.admin.panel') }));
 
 const activeMenuItem = computed(() => {
   return (
     menuItems.value.find((item) => route.path === `/admin/${item.id}`) ??
-    defaultItem
+    defaultItem.value
   );
 });
 </script>

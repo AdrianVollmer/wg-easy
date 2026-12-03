@@ -8,19 +8,14 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
-    '@nuxtjs/color-mode',
     'reka-ui/nuxt',
     '@vueuse/nuxt',
     '@nuxt/eslint',
     '@nuxt/test-utils/module',
   ],
-  colorMode: {
-    preference: 'system',
-    fallback: 'light',
-    storage: 'cookie',
-    storageKey: 'theme',
+  tailwindcss: {
+    cssPath: '~/app.css',
   },
-  css: ['~/app.css'],
   i18n: {
     // https://i18n.nuxtjs.org/docs/guide/server-side-translations
     experimental: {

@@ -1,10 +1,10 @@
 <template>
-  <p class="m-10 text-center text-sm text-gray-400 dark:text-neutral-400">
+  <p class="m-10 text-center font-mono text-sm text-muted">
     {{ $t('client.empty') }}<br /><br />
     <ClientsCreateDialog>
       <BaseSecondaryButton as="span">
         <IconsPlus class="mr-2 w-4" />
-        <span class="text-sm">{{ $t('client.new') }}</span>
+        <span>{{ $t('client.new') }}</span>
       </BaseSecondaryButton>
     </ClientsCreateDialog>
   </p>

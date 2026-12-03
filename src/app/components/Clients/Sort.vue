@@ -1,9 +1,9 @@
 <template>
-  <BasePrimaryButton @click="toggleSort">
-    <IconsArrowDown v-if="globalStore.sortClient === 'asc'" class="mr-2 w-4" />
-    <IconsArrowUp v-else class="mr-2 w-4" />
-    <span class="text-sm">{{ $t('client.sort') }}</span>
-  </BasePrimaryButton>
+  <BaseSecondaryButton @click="toggleSort">
+    <IconsArrowDown v-if="globalStore.sortClient === 'asc'" class="w-4" />
+    <IconsArrowUp v-else class="w-4" />
+    <span>{{ $t('client.sort') }}</span>
+  </BaseSecondaryButton>
 </template>
 
 <script setup lang="ts">

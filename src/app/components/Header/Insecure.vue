@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="!globalStore.information?.insecure && !https"
-    class="container mx-auto w-fit rounded-md bg-red-800 p-4 text-white shadow-lg dark:bg-red-100 dark:text-red-600"
+    class="mx-auto w-fit border border-danger/50 bg-danger/10 p-4 font-mono text-sm text-danger"
   >
     <p class="text-center">{{ $t('login.insecure') }}</p>
   </div>

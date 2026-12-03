@@ -22,10 +22,7 @@
       <ClientsEmpty
         v-if="clientsStore.clients && clientsStore.clients.length === 0"
       />
-      <div
-        v-if="clientsStore.clients === null"
-        class="p-5 text-gray-200 dark:text-red-300"
-      >
+      <div v-if="clientsStore.clients === null" class="p-5 text-accent">
         <IconsLoading class="mx-auto w-5 animate-spin" />
       </div>
     </Panel>

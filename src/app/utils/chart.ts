@@ -11,11 +11,9 @@ export const UI_CHART_PROPS = {
   bar: { strokeWidth: 0 },
 } as const;
 
+// Theme accents: cyan for download (rx), violet for upload (tx)
 export const CHART_COLORS = {
-  rx: { light: 'rgba(128,128,128,0.3)', dark: 'rgba(255,255,255,0.3)' },
-  tx: { light: 'rgba(128,128,128,0.4)', dark: 'rgba(255,255,255,0.3)' },
-  gradient: {
-    light: ['rgba(0,0,0,1.0)', 'rgba(0,0,0,1.0)'],
-    dark: ['rgba(128,128,128,0)', 'rgba(128,128,128,0)'],
-  },
+  rx: 'rgba(41,243,209,0.35)',
+  tx: 'rgba(157,123,255,0.35)',
+  gradient: ['rgba(5,8,10,0)', 'rgba(5,8,10,0)'],
 };

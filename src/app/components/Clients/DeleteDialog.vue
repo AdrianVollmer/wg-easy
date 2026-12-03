@@ -14,7 +14,10 @@
         <BasePrimaryButton>{{ $t('dialog.cancel') }}</BasePrimaryButton>
       </DialogClose>
       <DialogClose as-child>
-        <BaseSecondaryButton @click="$emit('delete')">
+        <BaseSecondaryButton
+          class="!border-danger/60 !text-danger hover:!bg-danger hover:!text-on-accent"
+          @click="$emit('delete')"
+        >
           {{ $t('client.deleteClient') }}
         </BaseSecondaryButton>
       </DialogClose>

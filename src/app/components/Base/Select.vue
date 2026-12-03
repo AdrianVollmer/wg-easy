@@ -1,7 +1,7 @@
 <template>
   <SelectRoot v-model="selected">
     <SelectTrigger
-      class="inline-flex h-8 items-center justify-around gap-2 rounded bg-gray-200 px-3 text-sm leading-none dark:bg-neutral-500 dark:text-neutral-200"
+      class="hud-control justify-between font-mono"
       aria-label="Choose option"
     >
       <SelectValue placeholder="Select..." />
@@ -9,15 +9,13 @@
     </SelectTrigger>
 
     <SelectPortal>
-      <SelectContent
-        class="z-[100] min-w-28 rounded bg-gray-300 dark:bg-neutral-500"
-      >
+      <SelectContent class="hud-menu">
         <SelectViewport class="p-2">
           <SelectItem
             v-for="(option, index) in options"
             :key="index"
             :value="option.value"
-            class="relative flex h-6 items-center rounded px-3 text-sm leading-none outline-none hover:bg-red-800 hover:text-white dark:text-white"
+            class="hud-menu-item"
           >
             <SelectItemText>
               {{ option.value }} - {{ option.label }}

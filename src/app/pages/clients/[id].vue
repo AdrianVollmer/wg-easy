@@ -112,7 +112,9 @@
               :description="$t('awg.jMaxDescription')"
             />
 
-            <div class="col-span-full text-sm">* {{ $t('awg.mtuNote') }}</div>
+            <div class="col-span-full text-sm text-muted">
+              * {{ $t('awg.mtuNote') }}
+            </div>
 
             <FormNullTextField
               id="i1"
@@ -145,7 +147,7 @@
               :description="$t('awg.i5Description')"
             />
 
-            <div class="col-span-full text-sm">
+            <div class="col-span-full text-sm text-muted">
               {{ $t('awg.rangeNote') }}
             </div>
 
@@ -235,7 +237,7 @@
             >
               <FormSecondaryActionField
                 :label="$t('client.delete')"
-                class="inline-block w-full"
+                class="inline-block w-full !border-danger/60 !text-danger hover:!bg-danger hover:!text-on-accent"
                 as="span"
               />
             </ClientsDeleteDialog>

@@ -1,8 +1,8 @@
 <template>
   <ClientsCreateDialog>
-    <BaseSecondaryButton as="span">
-      <IconsPlus class="mr-2 w-4" />
-      <span class="text-sm">{{ $t('client.newShort') }}</span>
-    </BaseSecondaryButton>
+    <BasePrimaryButton as="span">
+      <IconsPlus class="w-4" />
+      <span>{{ $t('client.newShort') }}</span>
+    </BasePrimaryButton>
   </ClientsCreateDialog>
 </template>

@@ -3,19 +3,15 @@
     <DialogTrigger :class="triggerClass"><slot name="trigger" /></DialogTrigger>
     <DialogPortal>
       <DialogOverlay
-        class="fixed inset-0 z-30 bg-gray-500 opacity-75 dark:bg-black dark:opacity-50"
+        class="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm"
       />
       <DialogContent
-        class="fixed left-1/2 top-1/2 z-[100] max-h-[85vh] w-[90vw] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-md bg-white p-6 shadow-2xl focus:outline-none dark:bg-neutral-700"
+        class="hud-panel fixed left-1/2 top-1/2 z-[100] max-h-[85vh] w-[90vw] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto !bg-surface p-6 shadow-2xl focus:outline-none"
       >
-        <DialogTitle
-          class="m-0 text-lg font-semibold text-gray-900 dark:text-neutral-200"
-        >
+        <DialogTitle class="hud-title m-0 text-base text-fg">
           <slot name="title" />
         </DialogTitle>
-        <DialogDescription
-          class="mb-5 mt-2 text-sm leading-normal text-gray-500 dark:text-neutral-300"
-        >
+        <DialogDescription class="mb-5 mt-2 text-sm leading-normal text-muted">
           <slot name="description" />
         </DialogDescription>
         <div class="mt-6 flex flex-wrap justify-end gap-2">

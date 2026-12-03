@@ -2,14 +2,12 @@
   <main>
     <UiBanner />
     <HeaderInsecure />
-    <div
-      class="mx-auto mt-10 flex w-64 flex-col gap-5 overflow-hidden rounded-md bg-white p-5 text-gray-700 shadow dark:bg-neutral-700 dark:text-neutral-200"
-    >
+    <div class="hud-panel mx-auto mt-4 flex w-72 flex-col gap-5 p-6">
       <!-- Avatar -->
       <div
-        class="mx-auto mb-5 mt-5 h-20 w-20 overflow-hidden rounded-full bg-red-800 dark:bg-red-800"
+        class="relative mx-auto mb-3 mt-2 grid h-20 w-20 place-items-center border border-accent/60 bg-accent/5 shadow-[inset_0_0_24px_rgb(var(--c-accent)/0.15)]"
       >
-        <IconsAvatar class="m-5 h-10 w-10 text-white dark:text-white" />
+        <IconsAvatar class="h-10 w-10 text-accent" />
       </div>
 
       <NuxtPage />

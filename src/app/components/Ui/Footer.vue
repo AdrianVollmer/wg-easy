@@ -1,6 +1,8 @@
 <template>
   <footer>
-    <p class="m-10 text-center text-xs text-gray-300 dark:text-neutral-600">
+    <p
+      class="mx-4 mb-6 mt-10 text-center font-mono text-[11px] text-dim [&_a:hover]:text-accent"
+    >
       <a
         class="hover:underline"
         target="_blank"

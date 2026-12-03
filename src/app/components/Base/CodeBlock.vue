@@ -1,5 +1,7 @@
 <template>
-  <div class="overflow-x-auto rounded border-2 border-red-800 py-2">
+  <div
+    class="overflow-x-auto border border-line bg-black/60 py-2 font-mono text-xs text-fg"
+  >
     <pre
       class="mx-2 inline-block"
       @click="selectCode"

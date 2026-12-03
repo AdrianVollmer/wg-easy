@@ -1,7 +1,9 @@
 <template>
-  <div class="relative mt-2 h-10 w-10 self-start rounded-full bg-gray-50">
-    <BaseAvatar :img="client.avatar" class="h-10 w-10">
-      <IconsAvatar class="h-6 w-6 text-gray-300" />
+  <div
+    class="relative mt-1 h-10 w-10 self-start border border-line-hi bg-raised"
+  >
+    <BaseAvatar :img="client.avatar" class="h-full w-full !rounded-none">
+      <FirewallGlyph :seed="client.publicKey" :size="26" />
     </BaseAvatar>
 
     <div
@@ -14,10 +16,10 @@
       "
     >
       <div
-        class="absolute -bottom-1 -right-1 h-4 w-4 animate-ping rounded-full bg-red-100 p-1 dark:bg-red-100"
+        class="absolute -bottom-1 -right-1 h-3.5 w-3.5 animate-ping bg-accent/40"
       />
       <div
-        class="absolute bottom-0 right-0 h-2 w-2 rounded-full bg-red-800 dark:bg-red-600"
+        class="absolute -bottom-px -right-px h-2 w-2 bg-accent shadow-glow"
       />
     </div>
   </div>

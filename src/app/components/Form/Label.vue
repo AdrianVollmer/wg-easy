@@ -1,5 +1,5 @@
 <template>
-  <RLabel :for="props.for" class="md:leading-[2.75rem]">
+  <RLabel :for="props.for" class="text-sm text-muted md:leading-[2.75rem]">
     <slot />
   </RLabel>
 </template>

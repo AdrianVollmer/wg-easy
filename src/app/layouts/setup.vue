@@ -4,15 +4,14 @@
       <div class="mb-5 flex justify-end">
         <div class="flex grow-0 items-center gap-3 self-end xxs:self-center">
           <HeaderLangSelector />
-          <HeaderThemeSwitch />
         </div>
       </div>
       <UiBanner />
     </header>
     <main>
-      <Panel>
+      <Panel class="mx-auto">
         <PanelBody class="m-4 mx-auto mt-10 md:w-[70%] lg:w-[60%]">
-          <h2 class="mb-16 mt-8 text-center text-3xl font-medium">
+          <h2 class="hud-title mb-12 mt-8 text-center text-xl">
             {{ $t('setup.welcome') }}
           </h2>
 

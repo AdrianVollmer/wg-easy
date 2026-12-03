@@ -1,5 +1,5 @@
 <template>
-  <div v-if="client.oneTimeLink !== null" class="text-xs text-gray-400">
+  <div v-if="client.oneTimeLink !== null" class="font-mono text-xs text-warn">
     <a :href="'./cnf/' + client.oneTimeLink.oneTimeLink">{{ path }}</a>
   </div>
 </template>

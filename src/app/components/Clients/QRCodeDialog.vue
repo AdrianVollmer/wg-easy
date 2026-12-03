@@ -4,7 +4,7 @@
       <slot />
     </template>
     <template #description>
-      <div class="bg-white">
+      <div class="bg-white p-2">
         <img ref="img" :src="qrCode" />
       </div>
     </template>
