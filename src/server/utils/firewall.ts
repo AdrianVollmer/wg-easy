@@ -24,7 +24,7 @@ let rebuildQueued = false;
 // Cache iptables availability check result
 let iptablesAvailable: boolean | null = null;
 
-type ParsedEntry = {
+export type ParsedEntry = {
   ip: string;
   port?: number;
   proto?: 'tcp' | 'udp' | 'both';
@@ -40,6 +40,25 @@ type FirewallClient = Pick<
   | 'firewallIps'
   | 'enabled'
 >;
+
+export type FirewallEntrySource = 'firewallIps' | 'allowedIps' | 'default';
+
+/**
+ * Entries that end up as ACCEPT rules for a client.
+ * Priority: firewallIps > allowedIps > defaultAllowedIps
+ */
+export function effectiveFirewallEntries(
+  client: Pick<ClientType, 'allowedIps' | 'firewallIps'>,
+  defaultAllowedIps: string[]
+): { entries: string[]; source: FirewallEntrySource } {
+  if (client.firewallIps && client.firewallIps.length > 0) {
+    return { entries: client.firewallIps, source: 'firewallIps' };
+  }
+  if (client.allowedIps) {
+    return { entries: client.allowedIps, source: 'allowedIps' };
+  }
+  return { entries: defaultAllowedIps, source: 'default' };
+}
 
 /**
  * Sanitize a client identifier for use in an iptables comment.
@@ -68,7 +87,7 @@ function sanitizeComment(clientId: number, clientName: string): string {
  *
  * @throws {Error} If protocol is specified without a port
  */
-function parseFirewallEntry(entry: string): ParsedEntry {
+export function parseFirewallEntry(entry: string): ParsedEntry {
   // Extract protocol suffix first: /tcp or /udp
   let proto: 'tcp' | 'udp' | 'both' | undefined;
   let remaining = entry;
@@ -218,12 +237,10 @@ export const firewall = {
     defaultAllowedIps: string[],
     enableIpv6: boolean
   ): Promise<void> {
-    // Determine which IPs to use for firewall rules
-    // Priority: firewallIps > allowedIps > defaultAllowedIps
-    const effectiveIps =
-      client.firewallIps && client.firewallIps.length > 0
-        ? client.firewallIps
-        : (client.allowedIps ?? defaultAllowedIps);
+    const { entries: effectiveIps } = effectiveFirewallEntries(
+      client,
+      defaultAllowedIps
+    );
 
     FW_DEBUG(
       `Applying firewall rules for client ${client.name} (${client.id}): ${effectiveIps.join(', ')}`
