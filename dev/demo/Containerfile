@@ -1,0 +1,7 @@
+# Toolchain for `just demo-container`; the repo itself is bind-mounted at /app.
+FROM docker.io/library/node:24-trixie-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends just \
+    && rm -rf /var/lib/apt/lists/* \
+    && corepack enable
+WORKDIR /app

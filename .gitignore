@@ -4,3 +4,5 @@ node_modules
 
 docs/site
 docs/.cachewg-easy-cyber-*.tar
+dev/demo/data/
+.pnpm-store/

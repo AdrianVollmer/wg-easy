@@ -1,0 +1,36 @@
+#!/bin/bash
+# Demo stub for `wg`: fake keys, plus a `show <if> dump` with growing traffic
+# counters so the UI shows online peers and live charts.
+set -euo pipefail
+
+case "${1:-}" in
+  genkey | genpsk) head -c32 /dev/urandom | base64 ;;
+  pubkey) sha256sum | head -c43 && echo "=" ;;
+  show)
+    if [ "${3:-}" != dump ]; then
+      echo "interface: ${2:-}"
+      exit 0
+    fi
+    now=$(date +%s)
+    # Counters grow at a steady per-peer rate (tens of KB/s) with some jitter,
+    # wrapping every ~11 days so totals stay in a plausible range.
+    elapsed=$((now % 1000000))
+    printf 'priv\tpub\t51820\toff\n'
+    i=0
+    key=""
+    while IFS= read -r line; do
+      case "$line" in
+        "PublicKey = "*) key=${line#PublicKey = } ;;
+        "AllowedIPs = "*)
+          i=$((i + 1))
+          ips=${line#AllowedIPs = }
+          rx=$((i * 3000000000 + elapsed * 45000 * i + RANDOM % (40000 * i)))
+          tx=$((i * 900000000 + elapsed * 12000 * i + RANDOM % (10000 * i)))
+          printf '%s\t(none)\t203.0.113.%d:51820\t%s\t%d\t%d\t%d\toff\n' \
+            "$key" "$i" "${ips// /}" "$((now - 5 * i))" "$rx" "$tx"
+          ;;
+      esac
+    done < <(sed -n '/^\[Peer\]/,$p' "${WG_CONFIG_DIR:-/etc/wireguard}/$2.conf" 2>/dev/null)
+    ;;
+  *) exit 0 ;;
+esac

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Demo stub for system tools wg-easy shells out to (iptables, ip, wg-quick, ...).
+# Accepts any arguments and succeeds without touching the host.
+[ -n "$WG_EASY_DEMO_TRACE" ] && echo "demo stub: $(basename "$0") $*" >&2
+exit 0

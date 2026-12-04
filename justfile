@@ -32,3 +32,32 @@ save: build
 # Lint, typecheck and run unit tests
 check:
     cd src && pnpm install --frozen-lockfile && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:unit
+
+# Run a dev server seeded with the mockup peers (stubs wg/iptables, state in dev/demo/data)
+demo port="51821" username="admin" password="demo-password":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    data="$PWD/dev/demo/data"
+    rm -rf "$data"
+    mkdir -p "$data"
+
+    export NODE_USE_ENV_PROXY=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 PATH="$PWD/dev/demo/bin:$PATH" WG_CONFIG_DIR="$data" \
+        PORT={{ port }} INSECURE=true DISABLE_VERSION_CHECK=true INIT_ENABLED=true \
+        INIT_USERNAME={{ username }} INIT_PASSWORD={{ password }} \
+        INIT_HOST=vpn.example.org INIT_PORT=51820
+    cd src
+    [ -x node_modules/.bin/nuxt ] || pnpm install --frozen-lockfile
+    # Own session so nuxt and its workers can be stopped as a group
+    setsid node_modules/.bin/nuxt dev --host 0.0.0.0 --port {{ port }} &
+    server=$!
+    trap 'kill -- -"$server" 2>/dev/null' EXIT INT TERM
+    node_modules/.bin/tsx ../dev/demo/seed.mts "http://127.0.0.1:{{ port }}" {{ username }} {{ password }}
+    echo "demo ready on port {{ port }}, login {{ username }} / {{ password }}"
+    wait
+
+# Run `just demo` in a Node 24 container; node_modules lives in a volume, not the host tree
+demo-container port="51821":
+    {{ engine }} build -q -t wg-easy-demo -f dev/demo/Containerfile dev/demo
+    {{ engine }} run --rm -it -p {{ port }}:{{ port }} \
+        -v "{{ justfile_directory() }}:/app" -v wg-easy-demo-node-modules:/app/src/node_modules \
+        wg-easy-demo just demo {{ port }}
