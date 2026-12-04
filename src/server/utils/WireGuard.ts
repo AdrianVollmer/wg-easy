@@ -5,6 +5,7 @@ import { createDebug } from 'obug';
 import Database from '#server/utils/Database';
 import { mergeClientStatuses } from '#server/utils/clientStatus';
 import { OLD_ENV, WG_ENV } from '#server/utils/config';
+import { WG_CONFIG_DIR } from '#server/utils/configDir';
 import { firewall } from '#server/utils/firewall';
 import { encodeQRCode } from '#server/utils/qr';
 import type { ID } from '#server/utils/types';
@@ -74,7 +75,7 @@ class WireGuard {
 
     WG_DEBUG('Saving Config...');
     await fs.writeFile(
-      `/etc/wireguard/${wgInterface.name}.conf`,
+      `${WG_CONFIG_DIR}/${wgInterface.name}.conf`,
       result.join('\n\n'),
       {
         mode: 0o600,

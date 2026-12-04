@@ -13,10 +13,11 @@ import { OneTimeLinkService } from '#db/repositories/oneTimeLink/service';
 import { ClientService } from '#db/repositories/client/service';
 import * as schema from '#db/schema';
 import { WG_ENV, WG_INITIAL_ENV } from '#server/utils/config';
+import { WG_DB_URL } from '#server/utils/configDir';
 
 const DB_DEBUG = createDebug('Database');
 
-const client = createClient({ url: 'file:/etc/wireguard/wg-easy.db' });
+const client = createClient({ url: WG_DB_URL });
 const db = drizzle({ client, schema });
 
 export async function connect() {

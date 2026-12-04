@@ -4,15 +4,16 @@ title: Optional Configuration
 
 You can set these environment variables to configure the container. They are not required, but can be useful in some cases.
 
-| Env                     | Default   | Example                     | Description                                                     |
-| ----------------------- | --------- | --------------------------- | --------------------------------------------------------------- |
-| `PORT`                  | `51821`   | `6789`                      | TCP port for Web UI.                                            |
-| `HOST`                  | `0.0.0.0` | `localhost`                 | IP address web UI binds to.                                     |
-| `INSECURE`              | `false`   | `true`                      | If access over http is allowed                                  |
-| `DISABLE_IPV6`          | `false`   | `true`                      | If IPv6 support should be disabled                              |
-| `DISABLE_VERSION_CHECK` | `false`   | `true`                      | If wg-easy should check for new updates                         |
-| `TRUSTED_PROXIES`       |           | `172.18.0.2,fd00:1234::/64` | Proxy IP addresses or CIDRs allowed to forward request metadata |
-| `WG_INTERFACE`          | `wg0`     | `wg1`                       | Name of the WireGuard interface                                 |
+| Env                     | Default          | Example                     | Description                                                     |
+| ----------------------- | ---------------- | --------------------------- | --------------------------------------------------------------- |
+| `PORT`                  | `51821`          | `6789`                      | TCP port for Web UI.                                            |
+| `HOST`                  | `0.0.0.0`        | `localhost`                 | IP address web UI binds to.                                     |
+| `INSECURE`              | `false`          | `true`                      | If access over http is allowed                                  |
+| `DISABLE_IPV6`          | `false`          | `true`                      | If IPv6 support should be disabled                              |
+| `DISABLE_VERSION_CHECK` | `false`          | `true`                      | If wg-easy should check for new updates                         |
+| `TRUSTED_PROXIES`       |                  | `172.18.0.2,fd00:1234::/64` | Proxy IP addresses or CIDRs allowed to forward request metadata |
+| `WG_INTERFACE`          | `wg0`            | `wg1`                       | Name of the WireGuard interface                                 |
+| `WG_CONFIG_DIR`         | `/etc/wireguard` | `/srv/wg-easy`              | Absolute directory for the database and WireGuard configs       |
 
 /// note | IPv6 Caveats
 

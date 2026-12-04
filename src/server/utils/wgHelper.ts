@@ -9,6 +9,7 @@ import {
 import { removeNewlines, iptablesTemplate } from '#server/utils/template';
 import { exec } from '#server/utils/cmd';
 import { WG_ENV } from '#server/utils/config';
+import { wgQuickConfig } from '#server/utils/configDir';
 import { formatEndpoint } from '#server/utils/endpoint';
 import type { ClientType } from '#db/repositories/client/types';
 import type { InterfaceType } from '#db/repositories/interface/types';
@@ -146,22 +147,22 @@ Endpoint = ${formatEndpoint(userConfig.host, userConfig.port)}`;
   },
 
   up: (infName: string) => {
-    return exec(`${wgExecutable}-quick up ${infName}`);
+    return exec(`${wgExecutable}-quick up ${wgQuickConfig(infName)}`);
   },
 
   down: (infName: string) => {
-    return exec(`${wgExecutable}-quick down ${infName}`);
+    return exec(`${wgExecutable}-quick down ${wgQuickConfig(infName)}`);
   },
 
   restart: (infName: string) => {
     return exec(
-      `${wgExecutable}-quick down ${infName}; ${wgExecutable}-quick up ${infName}`
+      `${wgExecutable}-quick down ${wgQuickConfig(infName)}; ${wgExecutable}-quick up ${wgQuickConfig(infName)}`
     );
   },
 
   sync: (infName: string) => {
     return exec(
-      `${wgExecutable} syncconf ${infName} <(${wgExecutable}-quick strip ${infName})`
+      `${wgExecutable} syncconf ${infName} <(${wgExecutable}-quick strip ${wgQuickConfig(infName)})`
     );
   },
 
